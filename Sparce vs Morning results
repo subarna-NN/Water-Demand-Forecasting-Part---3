@@ -1,0 +1,18 @@
+================  PART A : law advantage vs TRAINING history  ================
+window(wk) |          SeasonalNaive |               Harmonic
+           |   Const->Law %   (cov) |   Const->Law %   (cov)
+        52 |    -0.89%   (0.884)   |    -0.83%   (0.890)
+        26 |    -1.68%   (0.885)   |    -0.76%   (0.896)
+        13 |    -2.17%   (0.891)   |    -1.49%   (0.897)
+         8 |    -2.18%   (0.894)   |    -1.65%   (0.897)
+         4 |    -2.13%   (0.895)   |    -1.52%   (0.898)
+         2 |    -2.29%   (0.896)   |    -1.93%   (0.897)
+-> law advantage GROWS as training history shrinks (theory helps most when data is scarce).
+
+================  PART B : morning under-coverage fix (XGBoost, Law b=1)  ================
+           block |  global cov | time-of-day cov
+       night 0-5 |       0.928 |           0.898
+    morning 6-11 |       0.858 |           0.900
+ afternoon 12-17 |       0.899 |           0.899
+   evening 18-23 |       0.902 |           0.900
+worst-hour gap |cov-0.9|:  global=0.042   time-of-day=0.002   (Winkler 6.963->6.839)
