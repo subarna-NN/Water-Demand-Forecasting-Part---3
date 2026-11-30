@@ -1,0 +1,40 @@
+[step2] 40 108
+[step2] 50 108
+[step2] 60 108
+[step2] 70 108
+[step2] 80 108
+[step2] 90 108
+[step2] 100 108
+
+================  STEP 2  (XGBoost only)  ================
+pooled demand exponent used for Law: b~0.74  (Law(b=1) is parameter-free)
+
+--- ROLLING (all eval weeks) ---
+            cov   mpiw   wink  pinball  hourgap  zone_min
+method                                                   
+Const     0.896  4.789  7.113    0.356    0.057     0.883
+Learned   0.903  5.610  7.545    0.377    0.015     0.890
+CQR       0.899  5.511  7.406    0.370    0.028     0.884
+Law       0.897  4.713  7.000    0.350    0.048     0.884
+Law(b=1)  0.897  4.703  6.963    0.348    0.042     0.884
+
+--- OFFICIAL 4 weeks ---
+            cov   mpiw   wink  pinball  hourgap  zone_min
+method                                                   
+Const     0.879  4.888  7.652    0.383    0.082     0.803
+Learned   0.891  5.781  8.006    0.400    0.031     0.820
+CQR       0.873  5.535  7.614    0.381    0.052     0.762
+Law       0.879  4.828  7.527    0.376    0.070     0.802
+Law(b=1)  0.879  4.824  7.476    0.374    0.064     0.803
+
+--- paired Wilcoxon on Winkler (rolling) ---
+Law vs Const: Winkler -0.114 (-1.6%), Law better in 85% zone-weeks, p=5.2e-72
+Law vs Learned: Winkler -0.546 (-7.2%), Law better in 76% zone-weeks, p=2.7e-47
+Law vs CQR: Winkler -0.406 (-5.5%), Law better in 67% zone-weeks, p=1.3e-22
+Law(b=1) vs Const: Winkler -0.151 (-2.1%), Law(b=1) better in 82% zone-weeks, p=3.4e-61
+Law vs Law(b=1): Winkler +0.037 (+0.5%), Law better in 25% zone-weeks, p=3.9e-37
+
+[step2] VERDICT: lowest Winkler = Law(b=1) (wink=6.963, cov=0.897). Law beats Const/Learned/CQR = True.
+Figure(700x400)
+Figure(700x400)
+Figure(650x450)
