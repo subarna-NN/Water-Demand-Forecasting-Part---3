@@ -1,0 +1,58 @@
+[law] DMAs=10  fit<2022-04-01 (10919h)  val<2022-07-25 (2760h)
+
+================  (A) OPERATIVE LAW: residual spread vs predicted level  ================
+POOLED:  std(resid) ~ level^beta,  beta=0.374  ->  variance exponent b = 0.747  [0.623, 0.871]   R2(log-log)=0.859  (bins=25)
+Interpretation: b=0.75 -> sub-linear, between constant and Poisson (0<b<1).  Poisson b=1 inside 95% CI? no  (exponent is real but not sharply identified -> use a fixed global b, see Step 0 where b=1 ties fitted b)
+
+Per-zone residual-scaling law (b = 2*beta, R2). reliable=no means degenerate (narrow level range / implausible b):
+   dma         category  population      b    R2  log_level_span reliable  mean_level
+ DMA 1         hospital       162.0  0.124 0.029            0.67       no        8.24
+ DMA 2        res-cside       531.0  8.567 0.977            0.39       no        9.48
+ DMA 3        res-cside       607.0  1.985 0.720            0.78       no        4.45
+ DMA 4   suburb-res/com      2094.0 -0.450 0.401            0.61       no       33.91
+ DMA 5   rses/com-close      7955.0  0.814 0.112            0.64       no       77.27
+ DMA 6 suburb-sport/off      1135.0  3.175 0.887            0.49       no        7.80
+ DMA 7        res-close      3180.0  0.660 0.228            0.80       no       23.40
+ DMA 8             city      2901.0  1.324 0.430            0.94       no       19.99
+ DMA 9             port       425.0  5.100 0.839            0.38       no       19.18
+DMA 10             port       776.0  3.083 0.921            0.48       no       25.83
+
+No single zone has enough predicted-level range (all <1 log-unit) to identify b alone.
+-> The law is identifiable ONLY pooled across zones of differing magnitude; a per-zone exponent is ill-posed.
+-> Use the single pooled exponent (b=0.75); Step 0 shows the parameter-free b=1 performs as well.
+
+================  (B) RAW demand mean-variance law (hour-of-week)  ================
+POOLED   b=0.670 [0.631,0.709]  R2=0.408
+CROSS    b=0.648 [0.261,1.035]  R2=0.574  (K=10 zone means)
+WITHIN   b range [-0.47, 4.32]  mean=1.46 sd=1.39  <- unstable / not identifiable
+  => raw hour-of-week law is weak; this is WHY a parameter-free b=1 is used, not a fitted per-zone exponent.
+/content/law_analysis.py:140: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  tpre=idx[pre]; q=tpre.to_period('Q').astype(str)
+
+================  (C) seasonal stability of exponent b  ================
+quarter     b   b_lo  b_hi    R2
+ 2021Q1 1.339  1.007 1.672 0.776
+ 2021Q2 0.721  0.526 0.917 0.744
+ 2021Q3 0.270 -0.077 0.617 0.114
+ 2021Q4 0.917  0.525 1.309 0.539
+ 2022Q1 0.868  0.451 1.286 0.480
+ 2022Q2 0.684  0.512 0.856 0.771
+ 2022Q3 0.808  0.552 1.063 0.681
+b across quarters: mean=0.801  range [0.270, 1.339]  -> stability of the law over time
+
+================  (D) zone scale vs population / flow  ================
+log(residual-scale) ~ log(Population): slope=0.139  R2=0.244
+log(residual-scale) ~ log(mean flow) : slope=0.327  R2=0.708
+   dma         category  population  mean_flow  residual_scale
+ DMA 1         hospital       162.0       8.41           2.187
+ DMA 2        res-cside       531.0       9.56           1.408
+ DMA 3        res-cside       607.0       4.50           1.093
+ DMA 4   suburb-res/com      2094.0      33.58           2.856
+ DMA 5   rses/com-close      7955.0      77.53           3.174
+ DMA 6 suburb-sport/off      1135.0       8.04           1.712
+ DMA 7        res-close      3180.0      24.28           2.563
+ DMA 8             city      2901.0      20.28           1.687
+ DMA 9             port       425.0      19.71           2.040
+DMA 10             port       776.0      26.34           1.978
+
+[law] saved: law_summary.csv, law_residual_zone.csv, law_seasonal.csv, law_population.csv
