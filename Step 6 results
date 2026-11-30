@@ -1,0 +1,56 @@
+[step6] 45 108
+[step6] 60 108
+[step6] 75 108
+[step6] 90 108
+[step6] 105 108
+
+================  STEP 6 : MAIN RESULTS (XGBoost)  ================
+
+--- ROLLING (all eval weeks, PRIMARY) ---
+                cov   mpiw   wink  pinball  hourgap  zone_min  zone_mean
+method                                                                  
+Const         0.896  4.789  7.113    0.356    0.057     0.883      0.896
+Learned       0.903  5.610  7.545    0.377    0.015     0.890      0.903
+CQR           0.899  5.511  7.406    0.370    0.028     0.884      0.899
+Law           0.897  4.713  7.000    0.350    0.048     0.884      0.897
+Law(b=1)      0.897  4.703  6.963    0.348    0.042     0.884      0.897
+Law(b=1)+ToD  0.899  4.815  6.839    0.342    0.002     0.889      0.899
+
+--- OFFICIAL 4 weeks (SECONDARY) ---
+                cov   mpiw   wink  pinball  hourgap  zone_min  zone_mean
+method                                                                  
+Const         0.879  4.888  7.652    0.383    0.082     0.803      0.879
+Learned       0.891  5.781  8.006    0.400    0.031     0.820      0.891
+CQR           0.873  5.535  7.614    0.381    0.052     0.762      0.873
+Law           0.879  4.828  7.527    0.376    0.070     0.802      0.879
+Law(b=1)      0.879  4.824  7.476    0.374    0.064     0.803      0.879
+Law(b=1)+ToD  0.882  4.920  7.391    0.370    0.032     0.814      0.882
+
+--- coverage by time-of-day block (rolling) ---
+              night0-5  morning6-11  afternoon12-17  evening18-23
+method                                                           
+Const            0.953        0.843           0.890         0.900
+Learned          0.915        0.891           0.903         0.903
+CQR              0.894        0.872           0.916         0.912
+Law              0.938        0.852           0.896         0.901
+Law(b=1)         0.928        0.858           0.899         0.902
+Law(b=1)+ToD     0.898        0.900           0.899         0.900
+
+--- per-zone coverage (rolling) ---
+              DMA 1  DMA 2  DMA 3  DMA 4  DMA 5  DMA 6  DMA 7  DMA 8  DMA 9  DMA 10
+method                                                                             
+Const         0.890  0.908  0.903  0.898  0.897  0.898  0.903  0.890  0.883   0.892
+Learned       0.916  0.912  0.894  0.909  0.891  0.920  0.906  0.895  0.890   0.894
+CQR           0.898  0.907  0.913  0.899  0.903  0.896  0.899  0.897  0.884   0.890
+Law           0.889  0.908  0.903  0.898  0.896  0.904  0.904  0.891  0.884   0.890
+Law(b=1)      0.890  0.909  0.903  0.897  0.897  0.905  0.904  0.891  0.884   0.890
+Law(b=1)+ToD  0.895  0.902  0.906  0.901  0.901  0.906  0.905  0.896  0.889   0.893
+
+--- paired Wilcoxon on Winkler (rolling, zone-weeks), Holm-corrected ---
+  Law(b=1)+ToD vs        Const: Winkler -3.9%, better in 75% zone-weeks, p=2e-46, Holm=6e-46 ***
+  Law(b=1)+ToD vs      Learned: Winkler -9.4%, better in 84% zone-weeks, p=5e-72, Holm=3e-71 ***
+  Law(b=1)+ToD vs          CQR: Winkler -7.7%, better in 69% zone-weeks, p=1e-35, Holm=4e-35 ***
+  Law(b=1)+ToD vs          Law: Winkler -2.3%, better in 61% zone-weeks, p=6e-16, Holm=1e-15 ***
+  Law(b=1)+ToD vs     Law(b=1): Winkler -1.8%, better in 56% zone-weeks, p=1e-08, Holm=1e-08 ***
+
+[step6] best method = Law(b=1)+ToD (Winkler 6.839, coverage 0.899).
