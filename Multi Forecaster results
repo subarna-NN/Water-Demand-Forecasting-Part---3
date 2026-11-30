@@ -1,0 +1,35 @@
+[step3] building SeasonalNaive (rolling 8wk) ...
+[step3] training Harmonic (rolling Ridge) ...
+[step3] training MLP (rolling, refit/13wk) ...
+[step3] done Naive4wk
+[step3] done SeasonalNaive
+[step3] done Harmonic
+[step3] done XGBoost
+[step3] done MLP
+
+================  STEP 3  (law layer across forecasters)  ================
+
+Mean WINKLER (rolling) by forecaster x method  [lower=better]:
+method           CQR   Const     Law  Law(b=1)
+forecaster                                    
+Naive4wk         NaN   8.006   7.890     7.856
+SeasonalNaive    NaN   7.634   7.502     7.468
+Harmonic         NaN  10.386  10.307    10.300
+XGBoost        7.406   7.113   7.000     6.963
+MLP              NaN   9.656   9.654     9.681
+
+Mean COVERAGE by forecaster x method:
+method           CQR  Const    Law  Law(b=1)
+forecaster                                  
+Naive4wk         NaN  0.895  0.895     0.896
+SeasonalNaive    NaN  0.894  0.894     0.894
+Harmonic         NaN  0.890  0.889     0.889
+XGBoost        0.899  0.896  0.897     0.897
+MLP              NaN  0.880  0.878     0.878
+
+--- Law(b=1) vs Const  (paired Wilcoxon on Winkler, rolling) ---
+        Naive4wk: Winkler -1.9%, Law(b=1) better in 81% zone-weeks, p=1.1e-50
+   SeasonalNaive: Winkler -2.2%, Law(b=1) better in 79% zone-weeks, p=3.5e-52
+        Harmonic: Winkler -0.8%, Law(b=1) better in 63% zone-weeks, p=1.7e-11
+         XGBoost: Winkler -2.1%, Law(b=1) better in 82% zone-weeks, p=3.4e-61
+             MLP: Winkler +0.3%, Law(b=1) better in 60% zone-weeks, p=0.0018
