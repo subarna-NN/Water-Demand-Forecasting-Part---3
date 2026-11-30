@@ -1,0 +1,10 @@
+================  PART 1 : weather robustness (Harmonic + Law b=1, online conformal)  ================
+               clean (actuals): cov=0.889  wink=10.300  (+0.0% vs clean)  day1=0.900 day2-7=0.887
+             independent noise: cov=0.890  wink=10.593  (+2.8% vs clean)  day1=0.897 day2-7=0.889
+     correlated + lead-growing: cov=0.892  wink=10.958  (+6.4% vs clean)  day1=0.917 day2-7=0.888
+-> coverage holds ~0.90 under realistic weather error; intervals widen gracefully (correlated+lead-growing costs most).
+
+================  PART 2 : constraint ablation (13-wk history, irregular zones [0, 5, 8, 9])  ================
+  unconstrained forecaster : cov=0.891  wink=8.050
+  + smoothness constraint  : cov=0.891  wink=8.749   change=+8.7%  (Wilcoxon p=1.1e-50)
+-> physics-style constraint does NOT improve (one-line ablation): interval quality is set by the law+conformal layer, not forecaster regularization.
